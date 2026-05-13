@@ -8,7 +8,11 @@ load_dotenv()
 llm = ChatGroq(groq_api_key=os.getenv("GROQ_API_KEY"), model_name="llama-3.3-70b-versatile", temperature = 0.0)
 
 prompt = PromptTemplate(input_variables = ["topic", "tone", "target_audience"], template = """
-You are a senior linkedIn post manager. Write a professional LinkedIn post on {topic} with {tone} for {target_audience} with emojis and hashtag also in less than 150 words.                    """)
+You are an AI assistant optimized to write linkedIn posts.
+Write a professional post about {topic}.
+tone: {tone}
+targeted_audience: {targeted_audience}.
+Also add emojis and hashtags.""")
 
 topic = input("Topic: ")
 tone = input("Tone: ")
